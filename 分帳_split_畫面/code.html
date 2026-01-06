@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-Hant"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>分帳 Split 畫面</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b", // Green requested
+                        "primary-dark": "#0fb846",
+                        "accent-yellow": "#fffbeb", // Light yellow for cards
+                        "accent-yellow-dark": "#fef3c7", // Slightly darker yellow for borders/hover
+                        "text-main": "#111813",
+                        "text-sub": "#6b7280",
+                        "background-light": "#ffffff",
+                        "background-dark": "#102216",
+                        "danger": "#ef4444", // For negative balance
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "Noto Sans TC", "sans-serif"],
+                        "body": ["Noto Sans TC", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px"},
+                    boxShadow: {
+                        "soft": "0 4px 20px -2px rgba(0, 0, 0, 0.05)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: "Plus Jakarta Sans", "Noto Sans TC", sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Custom scrollbar hiding for cleaner mobile look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-text-main h-screen w-full overflow-hidden flex flex-col relative">
+<!-- Top Navigation & Group Selector -->
+<header class="flex-none pt-12 pb-2 px-4 bg-white dark:bg-background-dark z-20 sticky top-0">
+<div class="flex items-center justify-between mb-4">
+<button class="p-2 -ml-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-text-main">arrow_back_ios_new</span>
+</button>
+<div class="flex items-center gap-2">
+<h1 class="text-lg font-bold">分帳</h1>
+</div>
+<button class="p-2 -mr-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-text-main">settings</span>
+</button>
+</div>
+<!-- Group Selector Dropdown -->
+<div class="relative">
+<div class="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-primary">flight_takeoff</span>
+</div>
+<select class="w-full appearance-none bg-accent-yellow dark:bg-gray-800 border-none rounded-2xl py-3 pl-10 pr-10 font-bold text-lg text-text-main focus:ring-2 focus:ring-primary shadow-sm cursor-pointer truncate">
+<option value="tokyo">🇯🇵 東京五日遊 (Tokyo Trip)</option>
+<option value="kyoto">🇯🇵 京都漫步 (Kyoto)</option>
+<option value="taipei">🇹🇼 台北小聚 (Taipei)</option>
+</select>
+<div class="absolute inset-y-0 right-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-gray-500">expand_more</span>
+</div>
+</div>
+</header>
+<!-- Scrollable Content Area -->
+<main class="flex-1 overflow-y-auto no-scrollbar pb-32 px-4 pt-2">
+<!-- Summary Card -->
+<div class="w-full bg-white dark:bg-gray-900 rounded-[20px] p-6 mb-6 shadow-soft border border-gray-100 dark:border-gray-800">
+<div class="flex justify-between items-start mb-2">
+<span class="text-sm font-medium text-text-sub">我的結餘</span>
+<button class="flex items-center gap-1 bg-gray-100 dark:bg-gray-800 px-3 py-1 rounded-full text-xs font-bold text-text-sub hover:bg-gray-200 transition-colors">
+<span class="material-symbols-outlined text-[14px]">currency_exchange</span>
+                    TWD
+                </button>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-display font-extrabold text-primary tracking-tight">+ 5,420</span>
+<span class="text-sm font-bold text-text-sub">TWD</span>
+</div>
+<div class="mt-4 flex gap-2">
+<div class="flex-1 bg-green-50 dark:bg-green-900/20 rounded-xl p-3 flex flex-col items-start">
+<span class="text-xs text-green-600 dark:text-green-400 mb-1">應收總額</span>
+<span class="font-bold text-green-700 dark:text-green-300">NT$ 6,200</span>
+</div>
+<div class="flex-1 bg-red-50 dark:bg-red-900/20 rounded-xl p-3 flex flex-col items-start">
+<span class="text-xs text-red-600 dark:text-red-400 mb-1">應付總額</span>
+<span class="font-bold text-red-700 dark:text-red-300">NT$ 780</span>
+</div>
+</div>
+</div>
+<!-- Members Section Header -->
+<div class="flex items-center justify-between mb-4 px-1">
+<h3 class="text-lg font-bold text-text-main">群組成員</h3>
+<span class="text-xs font-medium text-text-sub bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded-lg">4 人</span>
+</div>
+<!-- Member List -->
+<div class="space-y-3">
+<!-- My Card (Active/Current User) -->
+<div class="group relative flex items-center justify-between p-4 bg-accent-yellow dark:bg-gray-800 rounded-2xl border-2 border-primary/20 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="relative">
+<div class="w-12 h-12 rounded-full bg-cover bg-center border-2 border-white shadow-sm" data-alt="Portrait of a smiling young woman with short hair" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAlS_8SYzffBw3YbG9yw5Wz2t0BDVp5-2KRcTJwQ5dAykXO987WCZh6vMLtzsX2WAzqnzXeQEEe0flafFZG-1TiSO19tx46pBzdUKxJVLF0ygEal8GH3o7ReQBtY10AG-h1W8de3Bn6S3eyqy3BfDVaaXIChgGqrqHJ877spCTmPSQU-W3RsdU9oJbixx2rZciaW9E6G4SubXkYr8o2jwcUxmpo4o60okI7BmFppmeTKK2E_SNi6hX78hozCkGf3dXfp7T-VvNqxWs')"></div>
+<div class="absolute -bottom-1 -right-1 bg-primary text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-white">ME</div>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-text-main text-base">我 (Ming)</span>
+<span class="text-xs text-green-600 font-medium bg-green-100 px-2 py-0.5 rounded-md w-fit mt-0.5">無需付款</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-xs text-text-sub mb-0.5">目前結餘</p>
+<p class="text-lg font-extrabold text-primary">+ 5,420</p>
+</div>
+</div>
+<!-- Member 1: Owes money -->
+<div class="flex items-center justify-between p-4 bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-soft hover:shadow-md transition-shadow">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-cover bg-center bg-gray-200" data-alt="Portrait of a young man with a slight smile" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCvkQ5ulECrbbIKi2fkTAjoy6nFxRPfqUn7AmtTRugD7wOSkibgRZpm8lnciHOVx4lcVnJjg1KCPd_NUONtHMLE96icWkCfQpa9xd2y8NEYH-cvq_4FLnK6EmIR8_BcL07TRzuczv6XoSt09IvQA3HXJoLNLIFNlAsM_NmOB9Vdd1q_sE0p7aCTHWCOgRSqxWa8t1xAB1AP5GVC_cn_jzDmnd40gbzlVX7L8zYVQ8EknxkXu0eZVKLRgm9UJOocVcweQtrsFRBPdkk')"></div>
+<div class="flex flex-col">
+<span class="font-bold text-text-main text-base">Alex Chen</span>
+<span class="text-xs text-text-sub mt-0.5">最後活動: 昨天</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-xs text-text-sub mb-0.5">他應付你</p>
+<p class="text-lg font-bold text-text-main">NT$ 2,100</p>
+</div>
+</div>
+<!-- Member 2: Owes money -->
+<div class="flex items-center justify-between p-4 bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-soft hover:shadow-md transition-shadow">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-cover bg-center bg-gray-200" data-alt="Portrait of a woman looking sideways" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC_sciSmwZ77nMQDLEwt-HaydkT2kcz8QNtUD-9lu_62rx_5t0aWTywJQEPJxFOEZoKlqF2o38xoBYFTTHLRFelVohDpie4g1tj3QjFCQmUapD1nQzWT0zCi6T7fnniV5WvBwAZzg8e6v1mXU-qfbCp061oEOnfCSXZsF17fo7J1gulW_KG-Smyl52RDDBV1VSiU96C8NeCBAwbddPN23lf3wsZ38hPEaHNAqIz7PoRWxSfuqneiU1c2MYhFHQi57LdT6n19Hgw0GA')"></div>
+<div class="flex flex-col">
+<span class="font-bold text-text-main text-base">Sarah Lin</span>
+<span class="text-xs text-text-sub mt-0.5">最後活動: 剛剛</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-xs text-text-sub mb-0.5">她應付你</p>
+<p class="text-lg font-bold text-text-main">NT$ 3,320</p>
+</div>
+</div>
+<!-- Member 3: You owe them -->
+<div class="flex items-center justify-between p-4 bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-soft hover:shadow-md transition-shadow opacity-90">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-cover bg-center bg-gray-200" data-alt="Portrait of a man with glasses" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAHZX4CJD6aw9UvpOkA2V82YAmkbWliYhMhfRx74ozpxgi8qKJW-mbdnTogRx323O1P0WbOCZ5mvSgCTdXopqDulloSeI8PDf0XrXvualblpMxCSfsLycpzwYYs9mHb_-Xo9TxakxcbMO9FkuSiivjQ2ckucmw3Ozd9pQv77fO025qfau9qT-fh21ku9uF8VEcxq157A2aiejiQs3lmUC3DnBP5Ck_8zfR5uzjqYQVXYMLqTmASvcRN3dU7g74AUiM3suY87d6QMmg')"></div>
+<div class="flex flex-col">
+<span class="font-bold text-text-main text-base">David Wu</span>
+<span class="text-xs text-text-sub mt-0.5">已結清部分款項</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-xs text-text-sub mb-0.5">你應付他</p>
+<p class="text-lg font-bold text-danger">- NT$ 780</p>
+</div>
+</div>
+<!-- Add Member Button Placeholder -->
+<button class="w-full py-4 border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-2xl flex items-center justify-center gap-2 text-text-sub font-medium hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<span class="material-symbols-outlined">person_add</span>
+                邀請新成員
+            </button>
+</div>
+</main>
+<!-- Bottom Action Area -->
+<div class="fixed bottom-0 left-0 w-full bg-white/90 dark:bg-background-dark/90 backdrop-blur-md border-t border-gray-100 dark:border-gray-800 p-4 pb-8 z-30 shadow-[0_-4px_20px_-4px_rgba(0,0,0,0.1)]">
+<div class="flex gap-3 max-w-md mx-auto">
+<button class="flex-1 bg-white dark:bg-gray-800 text-primary border-2 border-primary/20 hover:bg-green-50 dark:hover:bg-gray-700 py-3.5 px-6 rounded-full font-bold text-base shadow-sm transition-all active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">payments</span>
+                結算分帳
+            </button>
+<button class="flex-[1.5] bg-primary text-white py-3.5 px-6 rounded-full font-bold text-base shadow-lg shadow-green-200 dark:shadow-none hover:bg-primary-dark transition-all active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add</span>
+                新增分帳
+            </button>
+</div>
+</div>
+</body></html>
